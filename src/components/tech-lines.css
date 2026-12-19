@@ -1,0 +1,160 @@
+/* ==========================================================================
+   MITVERSE — Tech Lines background (Enhanced subtle motion)
+   ========================================================================== */
+
+:root {
+  --mv-black: #000000;
+  --mv-deep: #060710;
+  --mv-charcoal: #111222;
+  --mv-purple: #635BFF;
+  --mv-cyan: #42D9E8;
+  --mv-white: #FFFFFF;
+  --mv-grey: #A1A1AA;
+}
+
+html { background-color: var(--mv-black); }
+body { background-color: transparent !important; }
+
+.mv-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: layout paint style;
+  background:
+    radial-gradient(120% 70% at 50% -12%, var(--mv-charcoal) 0%, rgba(17,18,34,0) 62%),
+    radial-gradient(90% 55% at 50% 118%, rgba(17,18,34,.85) 0%, rgba(17,18,34,0) 70%),
+    linear-gradient(180deg, var(--mv-deep) 0%, #05060C 55%, var(--mv-black) 100%);
+}
+
+.mv-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: .05;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.mv-hero-glow {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: min(100vh, 980px);
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 52% at 10% 0%,  rgba(99,91,255,.32) 0%, rgba(99,91,255,0) 72%),
+    radial-gradient(44% 46% at 92% 4%,  rgba(66,217,232,.22) 0%, rgba(66,217,232,0) 72%),
+    radial-gradient(40% 30% at 50% 0%,  rgba(99,91,255,.12) 0%, rgba(99,91,255,0) 75%);
+  animation: mv-glow-breathe 11s ease-in-out infinite alternate;
+}
+
+@keyframes mv-glow-breathe {
+  0%   { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.03); }
+}
+
+.mv-circuit {
+  position: absolute;
+  top: -3%; bottom: -3%;
+  width: var(--mv-panel, clamp(170px, 21vw, 420px));
+  opacity: var(--mv-line-opacity, .95);
+  animation: mv-drift 16s ease-in-out infinite alternate;
+}
+.mv-circuit--l {
+  left: 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+          mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+}
+.mv-circuit--r {
+  right: 0;
+  animation-delay: -8s;
+  -webkit-mask-image: linear-gradient(270deg, #000 0%, #000 58%, transparent 100%);
+          mask-image: linear-gradient(270deg, #000 0%, #000 58%, transparent 100%);
+}
+.mv-circuit svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+@keyframes mv-drift {
+  0%   { transform: translateY(-10px); }
+  100% { transform: translateY(10px); }
+}
+
+.mv-line   { fill: none; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
+.mv-line--faint { stroke-opacity: .5; }
+
+.mv-node       { fill: #05060C; stroke-width: 1.1; }
+.mv-node--p    { stroke: var(--mv-purple); }
+.mv-node--c    { stroke: var(--mv-cyan); }
+.mv-dot--p     { fill: var(--mv-purple); }
+.mv-dot--c     { fill: var(--mv-cyan); }
+
+/* Energetic smooth light packets travelling along circuit paths */
+.mv-light {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 9 191;
+  stroke-dashoffset: 9;
+  opacity: .95;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: mv-travel var(--mv-dur, 12s) cubic-bezier(.45, 0, .55, 1) var(--mv-delay, 0s) infinite;
+}
+.mv-light--p { stroke: #9D98FF; color: #635BFF; }
+.mv-light--c { stroke: #76EEFA; color: #42D9E8; }
+
+@keyframes mv-travel {
+  0%   { stroke-dashoffset: 9; }
+  75%  { stroke-dashoffset: -100; }
+  100% { stroke-dashoffset: -100; }
+}
+
+.mv-pulse {
+  fill: none;
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mv-pulse 5.5s ease-out var(--mv-delay, 0s) infinite;
+}
+.mv-pulse--p { stroke: var(--mv-purple); }
+.mv-pulse--c { stroke: var(--mv-cyan); }
+
+@keyframes mv-pulse {
+  0%   { opacity: 0;   transform: scale(1); }
+  12%  { opacity: .75; }
+  45%  { opacity: 0;   transform: scale(3.8); }
+  100% { opacity: 0;   transform: scale(3.8); }
+}
+
+@media (max-width: 900px) {
+  .mv-bg { --mv-line-opacity: .75; }
+  .mv-bg { --mv-panel: clamp(120px, 30vw, 260px); }
+}
+@media (max-width: 560px) {
+  .mv-bg { --mv-line-opacity: .45; }
+  .mv-bg { --mv-panel: 34vw; }
+  .mv-hide-sm { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-light, .mv-pulse, .mv-circuit, .mv-hero-glow { animation: none !important; }
+  .mv-light, .mv-pulse { opacity: 0; }
+}
+
+@media print { .mv-bg, .mv-hero-glow { display: none; } }
+
+.mv-surface {
+  background-color: rgba(12, 13, 24, .86);
+  box-shadow:
+    0 0 0 1px rgba(99, 91, 255, .24),
+    0 10px 30px -14px rgba(0, 0, 0, .75);
+  transition: box-shadow .25s cubic-bezier(.23, 1, .32, 1);
+}
+@media (hover: hover) and (pointer-events: fine) {
+  .mv-surface:hover {
+    box-shadow:
+      0 0 0 1px rgba(66, 217, 232, .45),
+      0 12px 34px -14px rgba(66, 217, 232, .22),
+      0 10px 30px -14px rgba(0, 0, 0, .75);
+  }
+}
